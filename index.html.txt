@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formulir Minat & Bakat — Akademi Kebidanan Pasaman Barat</title>
+  <script src="https://tailwindcss.com"></script>
+  <style>
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background-color: #f3f6f4; }
+    .akbid-green { background-color: #14452f; }
+    .akbid-gold { color: #d4af37; }
+    canvas { touch-action: none; }
+  </style>
+</head>
+<body class="text-gray-800">
+
+  <!-- HEADER KAMPUS -->
+  <header class="akbid-green text-white shadow-lg border-b-4 border-yellow-500">
+    <div class="max-w-4xl mx-auto px-4 py-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-4 text-center sm:text-left">
+        <div class="w-14 h-14 rounded-full bg-white flex items-center justify-center text-green-900 font-bold text-xs p-1 shadow">
+          AKBID<br>PASBAR
+        </div>
+        <div>
+          <p class="text-xs tracking-widest text-yellow-400 font-semibold uppercase">Yayasan Pendidikan Sumatera Barat (YPSB) Padang</p>
+          <h1 class="text-xl sm:text-2xl font-bold tracking-wide">AKADEMI KEBIDANAN PASAMAN BARAT</h1>
+          <p class="text-xs text-green-200">Simpang Empat, Kabupaten Pasaman Barat • Email: akbid.pasbar2008@gmail.com</p>
+        </div>
+      </div>
+      <button onclick="openAdminModal()" class="text-xs bg-green-800 hover:bg-green-700 border border-yellow-500/50 text-yellow-300 px-3 py-2 rounded-lg transition">
+        ⚙️ Login Master Admin
+      </button>
+    </div>
+  </header>
+
+  <!-- KONTEN UTAMA -->
+  <main class="max-w-4xl mx-auto px-4 py-8">
+    
+    <!-- JUDUL FORMULIR -->
+    <div class="bg-white rounded-xl shadow-sm p-6 mb-6 border-l-4 border-green-800">
+      <span id="badgeTahun" class="inline-block bg-green-100 text-green-900 text-xs font-bold px-3 py-1 rounded-full mb-2">
+        TAHUN AKADEMIK 2025/2026
+      </span>
+      <h2 id="judulForm" class="text-2xl font-bold text-gray-900">FORMULIR PEMILIHAN MINAT DAN BAKAT MAHASISWA BARU</h2>
+      <p id="subJudul" class="text-sm text-gray-600 mt-1">Unit Kreativitas Mahasiswa (UKM) — Program Studi D3 Kebidanan</p>
+    </div>
+
+    <!-- INDIKATOR STEP -->
+    <div class="grid grid-cols-4 gap-2 mb-6 text-center text-xs font-semibold">
+      <div id="tab-1" class="p-3 rounded-lg akbid-green text-white shadow">1. Identitas Diri</div>
+      <div id="tab-2" class="p-3 rounded-lg bg-gray-200 text-gray-600">2. Pilihan UKM & Minat</div>
+      <div id="tab-3" class="p-3 rounded-lg bg-gray-200 text-gray-600">3. Bakat & Prestasi</div>
+      <div id="tab-4" class="p-3 rounded-lg bg-gray-200 text-gray-600">4. Komitmen & TTD</div>
+    </div>
+
+    <!-- FORMULIR MULTI-STEP -->
+    <form id="minatForm" class="bg-white rounded-xl shadow-md p-6 sm:p-8">
+      
+      <!-- STEP 1: IDENTITAS DIRI -->
+      <div id="step-1" class="space-y-4">
+        <h3 class="text-lg font-bold text-green-900 border-b pb-2">Langkah 1 dari 4: Identitas Diri Mahasiswa</h3>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-semibold mb-1">Nama Lengkap *</label>
+            <input type="text" id="nama" required placeholder="Contoh: Siti Rahmawati" class="w-full border rounded-lg p-2.5 focus:ring-2 focus:ring-green-700 outline-none">
+          </div>
+          <div>
+            <label class="block text-sm font-semibold mb-1">NIM / Nomor Pendaftaran *</label>
+            <input type="text" id="nim" required placeholder="Masukkan NIM atau No. PMB" class="w-full border rounded-lg p-2.5 focus:ring-2 focus:ring-green-700 outline-none">
+          </div>
+          <div>
+            <label class="block text-sm font-semibold mb-1">Program Studi *</label>
+            <input type="text" value="D3 Kebidanan" readonly class="w-full border rounded-lg p-2.5 bg-gray-100 text-gray-700 font-medium">
+          </div>
+          <div>
+            <label class="block text-sm font-semibold mb-1">Tingkat / Semester *</label>
+            <select id="tingkat" class="w-full border rounded-lg p-2.5 focus:ring-2 focus:ring-green-700 outline-none">
+              <option value="Tingkat I (Mahasiswa Baru)">Tingkat I (Mahasiswa Baru)</option>
+              <option value="Tingkat II">Tingkat II</option>
+              <option value="Tingkat III">Tingkat III</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-semibold mb-1">Jalur Masuk *</label>
+            <select id="jalur" class="w-full border rounded-lg p-2.5 focus:ring-2 focus:ring-green-700 outline-none">
+              <option value="Reguler">Reguler</option>
+              <option value="Beasiswa / KIP-Kuliah">Beasiswa / KIP-Kuliah</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-semibold mb-1">No. HP / WhatsApp Aktif *</label>
+            <input type="tel" id="wa" required placeholder="08xxxxxxxxxx" class="w-full border rounded-lg p-2.5 focus:ring-2 focus:ring-green-700 outline-none">
+          </div>
+        </div>
+
+        <div class="pt-4 flex justify-end">
+          <button type="button" onclick="nextStep(2)" class="akbid-green text-white px-6 py-2.5 rounded-lg font-semibold hover:opacity-90">Selanjutnya →</button>
+        </div>
+      </div>
+
+      <!-- STEP 2: PILIHAN UKM & MINAT -->
+      <div id="step-2" class="hidden space-y-5">
+        <h3 class="text-lg font-bold text-green-900 border-b pb-2">Langkah 2 dari 4: Pilihan Unit Kreativitas Mahasiswa (UKM)</h3>
+        <p class="text-xs text-gray-600 bg-yellow-50 p-3 rounded-lg border border-yellow-200">
+          Sesuai Pedoman Kemahasiswaan AKBID Pasaman Barat, setiap mahasiswa dapat memilih <strong>minimal 1 dan maksimal 2 UKM</strong> yang akan diikuti di luar jam perkuliahan dan praktik klinik.
+        </p>
+
+        <div id="ukmContainer" class="space-y-3">
+          <!-- Diisi otomatis oleh function myFunction() {const MASTER_EMAIL = "akbid.pasbar2008@gmail.com";
+const MASTER_PIN = "AKBID2025"; // Ubah PIN admin di sini
+
+function doGet(e) {
+  const action = e.parameter.action;
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  
+  if (action === "getConfig") {
+    const sheet = ss.getSheetByName("Pengaturan");
+    const data = sheet.getRange("A1").getValue();
+    return ContentService.createTextOutput(data || getDefaultConfig())
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+  
+  if (action === "getResponses") {
+    if (e.parameter.pin !== MASTER_PIN) {
+      return ContentService.createTextOutput(JSON.stringify({error: "PIN Salah"}))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+    const sheet = ss.getSheetByName("Responden");
+    const rows = sheet.getDataRange().getValues();
+    return ContentService.createTextOutput(JSON.stringify({data: rows}))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}
+
+function doPost(e) {
+  const payload = JSON.parse(e.postData.contents);
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  
+  // Simpan pendaftaran mahasiswa baru
+  if (payload.type === "submitForm") {
+    const sheet = ss.getSheetByName("Responden");
+    if (sheet.getLastRow() === 0) {
+      sheet.appendRow([
+        "Waktu Input", "Nama Lengkap", "NIM / No. Daftar", "Tingkat", 
+        "Jalur Masuk", "No. WhatsApp", "UKM Pilihan 1", "UKM Pilihan 2", 
+        "Skala Minat (1-10)", "Deskripsi Diri", "Prestasi Akademik", 
+        "Prestasi Non-Akademik", "Pengalaman Organisasi", "Komitmen Jadwal", "TTD Digital (Base64)"
+      ]);
+    }
+    sheet.appendRow([
+      new Date().toLocaleString("id-ID"),
+      payload.nama, payload.nim, payload.tingkat, payload.jalur,
+      payload.wa, payload.ukm1, payload.ukm2, payload.skala,
+      payload.deskripsi, payload.prestasiAkademik, payload.prestasiNonAkademik,
+      payload.organisasi, payload.komitmen, payload.ttd
+    ]);
+    return ContentService.createTextOutput(JSON.stringify({status: "success"}))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+  
+  // Update pengaturan oleh Akun Master
+  if (payload.type === "saveConfig") {
+    if (payload.pin !== MASTER_PIN) {
+      return ContentService.createTextOutput(JSON.stringify({status: "unauthorized"}))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+    const sheet = ss.getSheetByName("Pengaturan");
+    sheet.getRange("A1").setValue(JSON.stringify(payload.config));
+    return ContentService.createTextOutput(JSON.stringify({status: "updated"}))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}
+
+function getDefaultConfig() {
+  return JSON.stringify({
+    tahunAkademik: "2025/2026",
+    judulForm: "FORMULIR PEMILIHAN MINAT DAN BAKAT MAHASISWA BARU",
+    subJudul: "Unit Kreativitas Mahasiswa (UKM) — Program Studi D3 Kebidanan",
+    ukmList: [
+      { id: "ukm1", nama: "UKM Kerohanian", desc: "Kajian keagamaan rutin, peringatan hari besar, pembinaan akhlak & etika profesi bidan" },
+      { id: "ukm2", nama: "UKM Olahraga", desc: "Bola voli, bulu tangkis, senam kebugaran, dan pekan olahraga antar-institusi" },
+      { id: "ukm3", nama: "UKM Seni dan Budaya", desc: "Seni vokal/musik, tari tradisional Minangkabau & Pasaman Barat, serta MC acara" },
+      { id: "ukm4", nama: "UKM Penalaran dan Karya Tulis Ilmiah", desc: "Pelatihan KTI, klinik proposal, poster ilmiah, dan seminar kebidanan" },
+      { id: "ukm5", nama: "UKM Relawan Kesehatan dan Kemanusiaan", desc: "Pelatihan P3K & BHD bersama PMI Pasbar, penyuluhan posyandu, bakti sosial & donor darah" }
+    ]
+  });
+}
+  }
+ / Admin Config -->
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold mb-1">1. Deskripsikan diri Anda dalam satu kalimat singkat *</label>
+          <input type="text" id="deskripsi" required placeholder="Contoh: Saya mahasiswa yang disiplin, komunikatif, dan senang kegiatan sosial." class="w-full border rounded-lg p-2.5">
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold mb-1">2. Seberapa besar minat Anda berkontribusi aktif di UKM pilihan? (Skala 1 - 10) *</label>
+          <input type="range" id="skala" min="1" max="10" value="8" oninput="document.getElementById('skalaVal').innerText = this.value" class="w-full accent-green-800">
+          <div class="text-right text-sm font-bold text-green-900">Skor Minat: <span id="skalaVal">8</span> / 10</div>
+        </div>
+
+        <div class="pt-4 flex justify-between">
+          <button type="button" onclick="nextStep(1)" class="bg-gray-200 text-gray-700 px-5 py-2.5 rounded-lg font-semibold">← Sebelumnya</button>
+          <button type="button" onclick="nextStep(3)" class="akbid-green text-white px-6 py-2.5 rounded-lg font-semibold">Selanjutnya →</button>
+        </div>
+      </div>
+
+      <!-- STEP 3: BAKAT & PENGALAMAN -->
+      <div id="step-3" class="hidden space-y-4">
+        <h3 class="text-lg font-bold text-green-900 border-b pb-2">Langkah 3 dari 4: Bakat, Prestasi & Pengalaman</h3>
+        
+        <div>
+          <label class="block text-sm font-semibold mb-1">1. Prestasi terbaik di bidang akademik (tulis "-" jika belum ada) *</label>
+          <textarea id="prestasiAkademik" rows="2" class="w-full border rounded-lg p-2.5" placeholder="Contoh: Juara 2 Olimpiade Biologi tingkat Kabupaten"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold mb-1">2. Prestasi terbaik di bidang non-akademik (olahraga, seni, keagamaan, dll.) *</label>
+          <textarea id="prestasiNonAkademik" rows="2" class="w-full border rounded-lg p-2.5" placeholder="Contoh: Juara 1 Tari Pasambahan / Anggota Paskibra / Hafalan Al-Qur'an"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold mb-1">3. Pengalaman organisasi atau kepanitiaan sebelumnya (OSIS, PMR, Pramuka, Karang Taruna, dll.) *</label>
+          <textarea id="organisasi" rows="2" class="w-full border rounded-lg p-2.5" placeholder="Sebutkan nama organisasi dan jabatan"></textarea>
+        </div>
+
+        <div class="pt-4 flex justify-between">
+          <button type="button" onclick="nextStep(2)" class="bg-gray-200 text-gray-700 px-5 py-2.5 rounded-lg font-semibold">← Sebelumnya</button>
+          <button type="button" onclick="nextStep(4)" class="akbid-green text-white px-6 py-2.5 rounded-lg font-semibold">Selanjutnya →</button>
+        </div>
+      </div>
+
+      <!-- STEP 4: KOMITMEN & TANDA TANGAN DIGITAL -->
+      <div id="step-4" class="hidden space-y-5">
+        <h3 class="text-lg font-bold text-green-900 border-b pb-2">Langkah 4 dari 4: Pernyataan Komitmen & Tanda Tangan</h3>
+
+        <div class="bg-gray-50 p-4 rounded-lg border text-sm space-y-2">
+          <p class="font-semibold text-gray-900">Pernyataan Kesiapan Mahasiswa:</p>
+          <label class="flex items-start gap-2.5 cursor-pointer">
+            <input type="checkbox" id="komitmen" required class="mt-1 w-4 h-4 accent-green-800">
+            <span>Saya bersedia menaati tata tertib Akademi Kebidanan Pasaman Barat serta mengikuti kegiatan rutin UKM pilihan di luar jam perkuliahan, praktik klinik, dan praktik komunitas.</span>
+          </label>
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold mb-1">Tanda Tangan Digital Mahasiswa *</label>
+          <p class="text-xs text-gray-500 mb-2">Goreskan tanda tangan Anda pada kotak di bawah ini menggunakan jari atau mouse:</p>
